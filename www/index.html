@@ -1,107 +1,418 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#BE8B6D">
-<meta name="description" content="暖账离线版 - 数据只存在你手机里的记账本">
+<meta name="description" content="暖账 · 完全离线的记账与多人分摊 APP">
 <title>暖账 · 离线记账</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8" rx="1"/><rect x="12" y="6" width="3" height="12" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-setting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03A1.7 1.7 0 0 0 20.97 10H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+</svg>
 
-<div id="app" class="app">
-  <header class="topbar">
-    <div class="brand">暖账 <small>离线版 · 数据仅存本机</small></div>
-    <div class="top-actions">
-      <span class="offline-badge" id="offlineBadge">● 离线可用</span>
-      <button class="icon-btn" id="settingsBtn" title="设置与备份">⚙</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+      <div class="brand-name">暖账<small>Warm Ledger</small></div>
     </div>
-  </header>
+    <div class="nav-label">工作区</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dash"><svg><use href="#i-home"/></svg>总览看板</button>
+      <button class="nav-item" data-view="personal"><svg><use href="#i-pen"/></svg>个人记账<span class="dot"></span></button>
+      <button class="nav-item" data-view="team"><svg><use href="#i-users"/></svg>多人账本</button>
+      <button class="nav-item" data-view="settings"><svg><use href="#i-setting"/></svg>个人设置</button>
+    </nav>
+    <button class="sidebar-quick" data-add><svg><use href="#i-plus"/></svg>记一笔</button>
+    <div class="nav-label" style="margin-top:22px">设计参考</div>
+    <nav class="nav">
+      <button class="nav-item" data-view="tokens"><svg><use href="#i-grid"/></svg>设计规范</button>
+      <button class="nav-item" data-view="charts"><svg><use href="#i-chart"/></svg>数据图表区</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="theme-toggle" id="themeBtn"><svg><use href="#i-moon"/></svg><span>切换深色模式</span></button>
+      <div class="user-chip"><div class="avatar a1" id="userAvatar">林</div><div class="user-info"><strong id="userName">林小满</strong><span>个人 + 3 个共享账本</span></div></div>
+    </div>
+  </aside>
 
-  <div class="ledger-strip" id="ledgerStrip"></div>
-
-  <main class="content">
-    <div class="hero">
-      <div>
-        <h2 id="greeting">你好 👋</h2>
-        <p id="monthLabel">本月概览</p>
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><div class="brand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></div><div class="brand-name" style="font-size:16px">暖账</div></div>
+      <div><h1 id="pageTitle">总览看板</h1><div class="crumb">暖账 / <span id="crumbText">总览看板</span></div></div>
+      <div class="topbar-right">
+        <div class="notice-wrap">
+          <button class="icon-btn" id="noticeBtn" aria-label="通知" aria-expanded="false"><svg><use href="#i-bell"/></svg></button>
+          <span class="notice-badge" id="noticeBadge">3</span>
+          <div class="notice-panel" id="noticePanel" role="dialog" aria-label="通知中心">
+            <h4>通知</h4>
+            <div id="noticeList"></div>
+            <div class="notice-foot"><button id="noticeReadAll">全部标为已读</button></div>
+          </div>
+        </div>
       </div>
-      <div class="month-nav">
-        <button id="prevMonth" aria-label="上个月">‹</button>
-        <strong id="monthText"></strong>
-        <button id="nextMonth" aria-label="下个月">›</button>
-      </div>
-    </div>
+    </header>
 
-    <div class="stat-panel">
-      <div class="stat-row"><span class="ico exp">💸</span><span class="label">本月支出</span><b class="tnum exp" id="statExpense">¥0.00</b></div>
-      <div class="stat-row"><span class="ico inc">💰</span><span class="label">本月收入</span><b class="tnum inc" id="statIncome">¥0.00</b></div>
-      <div class="stat-row balance"><span class="ico bal">✨</span><span class="label">本月结余</span><b class="tnum" id="statBalance">¥0.00</b></div>
-    </div>
+    <div class="content">
+      <!-- 视图1：总览看板 -->
+      <section class="view active" id="view-dash">
+        <div class="page-head">
+          <div><h2 id="dashGreet">早上好，小满 👋</h2><p>这是你本月的账本概览，一起看看钱都花去哪儿了</p></div>
+          <div class="month-pill" data-monthpill><button data-mstep="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button><strong>2026 年 12 月</strong><button data-mstep="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button></div>
+        </div>
 
-    <div class="quick card">
-      <div class="quick-head"><h3>✍️ 记一笔</h3>
-        <div class="seg"><button class="on" data-kind="exp">支出</button><button data-kind="inc">收入</button></div>
-      </div>
-      <div class="amount-row"><span>¥</span><input type="number" id="amountInput" placeholder="0.00" step="0.01" inputmode="decimal"></div>
-      <div class="cat-grid" id="catGrid"></div>
-      <div class="payer-row" id="payerRow" style="display:none">
-        <label>付款成员</label><select id="payerSelect"></select>
-      </div>
-      <div class="note-row"><input id="noteInput" placeholder="备注（选填）" maxlength="120"><button class="primary" id="saveTxBtn">保存</button></div>
-    </div>
+        <div class="dash-switch" role="tablist" aria-label="总览界面切换">
+          <button class="on" data-dashtab="overview" role="tab" aria-selected="true">总览</button>
+          <button data-dashtab="summary" role="tab" aria-selected="false">账本汇总</button>
+        </div>
 
-    <div class="card">
-      <div class="card-head"><h3>分类支出</h3><span class="sub" id="rankSub">本月</span></div>
-      <div id="rankList"></div>
-    </div>
+        <div class="card cal-card" data-calendar="dash">
+          <div class="card-head"><div><h3>收支日历</h3><div class="sub">按日查看收支，支持月 / 周 / 年汇总；左右键或点击标题切换年月</div></div></div>
+        </div>
 
-    <div class="card">
-      <div class="card-head"><h3>流水明细</h3><span class="sub" id="txCount"></span></div>
-      <div id="txList"></div>
-    </div>
+        <div class="stat-panel">
+          <div class="stat-row"><div class="ico exp">💸</div><div class="meta"><div class="label">本月支出</div></div><div class="right"><div class="val tnum"><span class="cur">¥</span>8,642.50</div><div class="trend good">↓ 12.3% <span style="font-weight:500">较上月</span></div></div></div>
+          <div class="stat-row"><div class="ico inc">💰</div><div class="meta"><div class="label">本月收入</div></div><div class="right"><div class="val tnum"><span class="cur">¥</span>15,200.00</div><div class="trend good">↑ 5.2% <span style="font-weight:500">较上月</span></div></div></div>
+          <div class="stat-row balance"><div class="ico bal">✨</div><div class="meta"><div class="label">本月结余</div></div><div class="right"><div class="val tnum"><span class="cur">¥</span>6,557.50</div><div class="trend">👍 储蓄率 43.1%</div></div></div>
+        </div>
 
-    <div class="card" id="memberCard">
-      <div class="card-head"><h3>账本成员</h3><button class="text-btn" id="inviteBtn">＋ 添加成员</button></div>
-      <div id="memberList"></div>
-      <div class="settle-box" id="settleBox" style="display:none">
-        <div class="settle-title">💡 本月结算建议</div>
-        <div id="settleList"></div>
-        <p class="settle-note">按全部成员均摊计算，点流水可指定付款人使结果更准</p>
-      </div>
+        <div class="chart-grid">
+          <div class="card"><div class="card-head"><div><h3>收支趋势</h3><div class="sub">近 6 个月的收入与支出变化</div></div><a data-goto="charts">查看详情 →</a></div>
+            <div class="bars">
+              <div class="bar-col"><div class="bar" style="height:56%"></div><span>7月</span></div>
+              <div class="bar-col"><div class="bar" style="height:68%"></div><span>8月</span></div>
+              <div class="bar-col"><div class="bar" style="height:49%"></div><span>9月</span></div>
+              <div class="bar-col"><div class="bar" style="height:75%"></div><span>10月</span></div>
+              <div class="bar-col"><div class="bar" style="height:62%"></div><span>11月</span></div>
+              <div class="bar-col now"><div class="bar now" data-v="¥8,642" style="height:88%"></div><span>12月</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-head"><div><h3>支出分区</h3><div class="sub">按分类统计本月支出</div></div></div>
+            <div class="donut-wrap"><div class="donut"><div class="donut-center"><small>总支出</small><strong class="tnum">¥8,642</strong></div></div>
+              <div class="legend">
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c1)"></i><span class="nm">🍜 餐饮</span><span class="pc">32%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c2)"></i><span class="nm">🛍️ 购物</span><span class="pc">18%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c3)"></i><span class="nm">🎮 娱乐</span><span class="pc">22%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c4)"></i><span class="nm">🏠 居住</span><span class="pc">15%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c5)"></i><span class="nm">🚕 交通</span><span class="pc">8%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c6)"></i><span class="nm">☕ 其他</span><span class="pc">5%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="card"><div class="card-head"><div><h3>预算进度</h3><div class="sub">本月分类预算使用情况</div></div></div>
+            <div class="budget-item" data-budget="🍜 餐饮"><div class="budget-top"><b>🍜 餐饮</b><span class="budget-num">¥2,766 / ¥3,000</span></div><div class="track"><i style="width:92%"></i></div></div>
+            <div class="budget-item" data-budget="🛍️ 购物"><div class="budget-top"><b>🛍️ 购物</b><span class="budget-num">¥1,556 / ¥2,000</span></div><div class="track"><i class="gold" style="width:78%"></i></div></div>
+            <div class="budget-item" data-budget="🚕 交通"><div class="budget-top"><b>🚕 交通</b><span class="budget-num">¥691 / ¥1,500</span></div><div class="track"><i class="green" style="width:46%"></i></div></div>
+          </div>
+          <div class="card"><div class="card-head"><div><h3>最近交易</h3><div class="sub">所有账本的最新记录</div></div><a data-goto="personal">查看全部 →</a></div>
+            <div class="tx-list">
+              <div class="tx"><div class="tx-icon">☕</div><div class="tx-main"><strong>周末咖啡</strong><span>12月7日 · 餐饮 · 个人账本</span></div><span class="tag">个人</span><div class="tx-amt exp">-¥38.00</div></div>
+              <div class="tx"><div class="tx-icon">🏕️</div><div class="tx-main"><strong>露营装备分摊</strong><span>12月6日 · 购物 · 露营小分队</span></div><span class="tag">团队</span><div class="tx-amt exp">-¥280.00</div></div>
+              <div class="tx"><div class="tx-icon">💰</div><div class="tx-main"><strong>12月工资</strong><span>12月5日 · 收入 · 个人账本</span></div><span class="tag">个人</span><div class="tx-amt inc">+¥15,000.00</div></div>
+              <div class="tx"><div class="tx-icon">🚕</div><div class="tx-main"><strong>打车回家</strong><span>12月4日 · 交通 · 个人账本</span></div><span class="tag">个人</span><div class="tx-amt exp">-¥26.50</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图2：个人记账 -->
+      <section class="view" id="view-personal">
+        <div class="page-head"><div><h2>个人记账</h2><p>随手记一笔，生活开支清晰可见</p></div>
+          <div class="month-pill" data-monthpill><button data-mstep="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button><strong>2026 年 12 月</strong><button data-mstep="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button></div>
+        </div>
+        <div class="quick">
+          <div class="q-top"><h3>✍️ 快速记一笔 <span class="kind-hint" id="kindHint">支出分类</span></h3><div class="seg"><button class="on" data-kind="exp">支出</button><button data-kind="inc">收入</button></div></div>
+          <div class="amount-box"><span class="cur">¥</span><input type="number" placeholder="0.00" value="38" aria-label="金额"></div>
+          <div class="cat-grid">
+            <button class="cat sel"><span class="e">🍜</span><span>餐饮</span></button>
+            <button class="cat"><span class="e">🚕</span><span>交通</span></button>
+            <button class="cat"><span class="e">🛍️</span><span>购物</span></button>
+            <button class="cat"><span class="e">🏠</span><span>居住</span></button>
+            <button class="cat"><span class="e">🎮</span><span>娱乐</span></button>
+            <button class="cat"><span class="e">☕</span><span>其他</span></button>
+            <button class="cat cat-add" id="addCatBtn"><span class="e">➕</span><span>添加</span></button>
+          </div>
+          <div class="q-foot"><input class="q-note" placeholder="添加备注，例如：和同事的下午茶 ☕"><button class="q-save" id="quickSave">保存</button></div>
+          <div class="q-actions">
+            <button class="cat-manage" id="manageCatBtn">⚙️ 管理我的分类</button>
+            <button class="q-act" id="importBtn">⬆️ 导入微信 / 支付宝流水</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-head"><div><h3>个人流水</h3><div class="sub" id="personalTxSub">共 5 笔记录 · 2026 年 12 月支出 ¥338.90</div></div><a id="personalMonthHint">随上方年月切换</a></div>
+          <div class="tx-list" id="personalTxList"></div>
+        </div>
+      </section>
+
+      <!-- 视图3：多人账本 -->
+      <section class="view" id="view-team">
+        <div class="page-head"><div><h2>多人账本</h2><p>一起花、一起算，朋友家人之间的账清清楚楚</p></div>
+          <button class="btn-primary" id="newLedgerBtn"><svg><use href="#i-plus"/></svg><span>新建账本</span></button>
+        </div>
+        <div class="team-switcher" id="teamSwitcher"></div>
+        <div id="teamDetail"></div>
+      </section>
+
+      <!-- 视图4：账本汇总 -->
+      <section class="view" id="view-summary">
+        <div class="page-head"><div><h2>账本汇总</h2><p>点击账本即可在下方推拉展开详情，各账本互不干扰</p></div>
+          <div class="month-pill" data-monthpill><button data-mstep="-1" aria-label="上个月"><svg><use href="#i-left"/></svg></button><strong>2026 年 12 月</strong><button data-mstep="1" aria-label="下个月"><svg><use href="#i-right"/></svg></button></div>
+        </div>
+        <div class="dash-switch" role="tablist" aria-label="总览界面切换">
+          <button data-dashtab="overview" role="tab" aria-selected="false">总览</button>
+          <button class="on" data-dashtab="summary" role="tab" aria-selected="true">账本汇总</button>
+        </div>
+        <div class="ledger-list" id="ledgerList">
+          <div class="ledger-item" data-ledger="personal">
+            <div class="ledger-card" tabindex="0" role="button"><div class="lc-ico">👛</div><div class="lc-main"><h4>个人账本</h4><div class="lc-sub">私人 · 仅自己可见 · 24 笔</div></div><div class="lc-val tnum">¥4,120.50</div><span class="lc-go">详情 <svg><use href="#i-chev"/></svg></span></div>
+            <div class="ledger-detail"><div class="ledger-detail-inner"></div></div>
+          </div>
+          <div class="ledger-item" data-ledger="family">
+            <div class="ledger-card" tabindex="0" role="button"><div class="lc-ico">🏠</div><div class="lc-main"><h4>家庭日常</h4><div class="lc-sub">共享 · 3 位成员 · 18 笔</div></div><div class="lc-val tnum">¥2,840.00</div><span class="lc-go">详情 <svg><use href="#i-chev"/></svg></span></div>
+            <div class="ledger-detail"><div class="ledger-detail-inner"></div></div>
+          </div>
+          <div class="ledger-item" data-ledger="camping">
+            <div class="ledger-card" tabindex="0" role="button"><div class="lc-ico">🏕️</div><div class="lc-main"><h4>露营小分队</h4><div class="lc-sub">共享 · 4 位成员 · 12 笔</div></div><div class="lc-val tnum">¥5,280.00</div><span class="lc-go">详情 <svg><use href="#i-chev"/></svg></span></div>
+            <div class="ledger-detail"><div class="ledger-detail-inner"></div></div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="card"><div class="card-head"><div><h3>分类支出排行</h3><div class="sub">全部账本合计 · 本月</div></div><a data-goto="charts">图表详情 →</a></div>
+            <div id="summaryRankBox">
+            <div class="rank-row"><span class="nm">🍜 餐饮</span><div class="rank-track"><i style="width:92%;background:var(--c1)"></i></div><span class="vl tnum">¥3,120</span></div>
+            <div class="rank-row"><span class="nm">🎮 娱乐</span><div class="rank-track"><i style="width:70%;background:var(--c3)"></i></div><span class="vl tnum">¥2,380</span></div>
+            <div class="rank-row"><span class="nm">🛍️ 购物</span><div class="rank-track"><i style="width:58%;background:var(--c2)"></i></div><span class="vl tnum">¥1,980</span></div>
+            <div class="rank-row"><span class="nm">🏠 居住</span><div class="rank-track"><i style="width:48%;background:var(--c4)"></i></div><span class="vl tnum">¥1,620</span></div>
+            <div class="rank-row"><span class="nm">🚕 交通</span><div class="rank-track"><i style="width:28%;background:var(--c5)"></i></div><span class="vl tnum">¥960</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-head"><div><h3>收支对比</h3><div class="sub">近 5 个月 · <span style="color:var(--income)">■</span> 收入 <span style="color:var(--expense)">■</span> 支出</div></div></div>
+            <div class="compare">
+              <div class="cmp-col"><div class="cmp-pair"><div class="cmp-bar" style="height:78%;background:var(--income)"></div><div class="cmp-bar" style="height:50%;background:var(--expense)"></div></div><span>8月</span></div>
+              <div class="cmp-col"><div class="cmp-pair"><div class="cmp-bar" style="height:84%;background:var(--income)"></div><div class="cmp-bar" style="height:62%;background:var(--expense)"></div></div><span>9月</span></div>
+              <div class="cmp-col"><div class="cmp-pair"><div class="cmp-bar" style="height:70%;background:var(--income)"></div><div class="cmp-bar" style="height:45%;background:var(--expense)"></div></div><span>10月</span></div>
+              <div class="cmp-col"><div class="cmp-pair"><div class="cmp-bar" style="height:92%;background:var(--income)"></div><div class="cmp-bar" style="height:70%;background:var(--expense)"></div></div><span>11月</span></div>
+              <div class="cmp-col"><div class="cmp-pair"><div class="cmp-bar" style="height:100%;background:var(--income)"></div><div class="cmp-bar" style="height:57%;background:var(--expense)"></div></div><span>12月</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card cal-card" data-calendar="summary">
+          <div class="card-head"><div><h3>收支日历</h3><div class="sub">按日查看收支，支持月 / 周 / 年汇总；左右键或点击标题切换年月</div></div></div>
+        </div>
+      </section>
+
+      <!-- 视图5：个人设置 -->
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><h2>个人设置</h2><p>管理头像昵称与月度预算，设置保存在本地并同步到总览</p></div></div>
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head"><div><h3>个人资料</h3><div class="sub">头像与昵称会显示在侧边栏和总览问候语</div></div></div>
+            <div class="field"><label>选择头像</label><div class="avatar-pick" id="avatarPick"></div></div>
+            <div class="field"><label>昵称</label><input type="text" id="setName" maxlength="12" placeholder="例如：林小满"></div>
+            <button class="btn-primary" id="profileSave">保存资料</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>月度预算</h3><div class="sub">设置后总览的预算进度会同步更新</div></div></div>
+            <div class="field"><label>本月总预算（¥）</label><input type="number" id="budgetTotal" min="0" placeholder="例如：12000"></div>
+            <div class="field"><label>分类预算（¥）</label><div id="budgetCats"></div></div>
+            <button class="btn-primary" id="budgetSave">保存预算</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <div class="card-head"><div><h3>账本协同说明</h3><div class="sub">多人账本中的数据对所有成员可见</div></div></div>
+          <p style="font-size:12px;color:var(--ink-2);line-height:1.9">· 在「多人账本」中打开任一已有账本，点「账本设置」可修改图标、名称与成员。<br>· 通过「邀请成员」分享邀请链接，对方加入后即可在同一账本中记账与查看，双方都能看到彼此。<br>· 账本内的流水、成员支出与结算建议对所有成员实时同步。</p>
+      
+        <div class="card" style="margin-top:18px">
+          <div class="card-head"><div><h3>数据备份（离线专用）</h3><div class="sub">数据只存本机；换手机或清理浏览器前请先导出备份</div></div></div>
+          <div class="team-actions"><button class="btn-ghost" id="exportDataBtn">⬇️ 导出全部数据</button><button class="btn-ghost" id="importDataBtn">⬆️ 导入备份文件</button><button class="btn-ghost" id="clearDataBtn">🗑️ 清空本机数据</button></div>
+          <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
+          <p class="import-note">多人协作：把导出的备份文件发给对方，在对方设备导入即可看到同一账本；这是离线版的数据交换方式。</p>
+        </div>
+              </div>
+      </section>
+
+      <!-- 视图6：数据图表区 -->
+      <section class="view" id="view-charts">
+        <div class="page-head"><div><h2>分区图表显示区</h2><p>多维度数据可视化，让每一分钱都有迹可循</p></div></div>
+        <div class="chart-grid">
+          <div class="card"><div class="card-head"><div><h3>支出分类占比 · 环形图</h3><div class="sub">甜甜圈图 + 图例，最适合展示构成</div></div></div>
+            <div class="donut-wrap"><div class="donut"><div class="donut-center"><small>总支出</small><strong class="tnum">¥8,642</strong></div></div>
+              <div class="legend">
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c1)"></i><span class="nm">🍜 餐饮</span><span class="pc">32%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c2)"></i><span class="nm">🛍️ 购物</span><span class="pc">18%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c3)"></i><span class="nm">🎮 娱乐</span><span class="pc">22%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c4)"></i><span class="nm">🏠 居住</span><span class="pc">15%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c5)"></i><span class="nm">🚕 交通</span><span class="pc">8%</span></div>
+                <div class="legend-row"><i class="legend-dot" style="background:var(--c6)"></i><span class="nm">☕ 其他</span><span class="pc">5%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card"><div class="card-head"><div><h3>趋势柱状图</h3><div class="sub">悬停高亮，清晰对比各月</div></div></div>
+            <div class="bars">
+              <div class="bar-col"><div class="bar" style="height:56%"></div><span>7月</span></div>
+              <div class="bar-col"><div class="bar" style="height:68%"></div><span>8月</span></div>
+              <div class="bar-col"><div class="bar" style="height:49%"></div><span>9月</span></div>
+              <div class="bar-col"><div class="bar" style="height:75%"></div><span>10月</span></div>
+              <div class="bar-col"><div class="bar" style="height:62%"></div><span>11月</span></div>
+              <div class="bar-col now"><div class="bar now" data-v="¥8,642" style="height:88%"></div><span>12月</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="card-head"><div><h3>图表使用规范</h3><div class="sub">保持数据表达一致、易读</div></div></div>
+          <div class="tokens-box">
+            <div><div class="section-title">何时用哪种图</div>
+              <p style="font-size:13px;color:var(--ink-2);line-height:2">· <b>环形图</b>：展示支出构成占比，分类 ≤ 7 项<br>· <b>柱状图</b>：对比时间序列上的收支变化<br>· <b>条形排行</b>：分类支出金额排序<br>· <b>进度条</b>：预算使用进度与完成度<br>· <b>对比双柱</b>：收入与支出并排比较</p></div>
+            <div><div class="section-title">可读性要点</div>
+              <p style="font-size:13px;color:var(--ink-2);line-height:2">· 颜色语义固定：收入绿、支出红、品牌暖棕<br>· 数字使用等宽数字（tabular-nums）对齐<br>· 关键数据加大加粗，辅助信息降低对比<br>· 图表均配文字图例，不单纯依赖颜色<br>· 遵循 WCAG AA 4.5:1 文字对比度</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图6：设计规范 -->
+      <section class="view" id="view-tokens">
+        <div class="page-head"><div><h2>设计规范</h2><p>温暖亲和 · 简约克制的设计系统，供开发还原与延展</p></div></div>
+        <div class="section-title">品牌与语义色板</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#BE8B6D"></div><div class="meta"><b>品牌主色</b><span>#BE8B6D</span></div></div>
+          <div class="sw"><div class="chip" style="background:#F2E9E2"></div><div class="meta"><b>主色浅</b><span>#F2E9E2</span></div></div>
+          <div class="sw"><div class="chip" style="background:#6E9C80"></div><div class="meta"><b>收入绿</b><span>#6E9C80</span></div></div>
+          <div class="sw"><div class="chip" style="background:#C27B6B"></div><div class="meta"><b>支出红</b><span>#C27B6B</span></div></div>
+          <div class="sw"><div class="chip" style="background:#C9A15C"></div><div class="meta"><b>提示金</b><span>#C9A15C</span></div></div>
+          <div class="sw"><div class="chip" style="background:#FAF8F6"></div><div class="meta"><b>画布底色</b><span>#FAF8F6</span></div></div>
+          <div class="sw"><div class="chip" style="background:#36312D"></div><div class="meta"><b>主文字</b><span>#36312D</span></div></div>
+          <div class="sw"><div class="chip" style="background:#A2988E"></div><div class="meta"><b>辅助文字</b><span>#A2988E</span></div></div>
+          <div class="sw"><div class="chip" style="background:linear-gradient(90deg,var(--c1) 20%,var(--c2) 40%,var(--c3) 60%,var(--c4) 80%,var(--c5))"></div><div class="meta"><b>图表色</b><span>低饱和</span></div></div>
+        </div>
+        <div class="tokens-box" style="margin-top:20px">
+          <div class="type-sample"><div class="section-title" style="margin-top:0">字体层级</div>
+            <div class="type-row"><span class="t">H1 · 24/800</span><strong style="font-size:24px">账本概览</strong></div>
+            <div class="type-row"><span class="t">H3 · 15/750</span><strong style="font-size:15px">收支趋势</strong></div>
+            <div class="type-row"><span class="t">Body · 13/500</span><span style="font-size:13px">每笔记录都标明付款人</span></div>
+            <div class="type-row"><span class="t">Caption · 11</span><span style="font-size:11px;color:var(--ink-3)">12月7日 · 餐饮</span></div>
+            <div class="type-row"><span class="t">Number · 24/800</span><strong class="tnum" style="font-size:24px">¥8,642.50</strong></div>
+          </div>
+          <div class="comp-sample"><div style="width:100%"><div class="section-title" style="margin-top:0">按钮与状态</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn-sec p">主要按钮</button><button class="btn-sec s">次要按钮</button><button class="btn-sec o">描边按钮</button><button class="btn-sec p" disabled>禁用态</button></div>
+            <div class="section-title">圆角规范</div><div class="radius-row">
+              <div class="radius-box"><div style="border-radius:12px"></div>12 小</div><div class="radius-box"><div style="border-radius:16px"></div>16 中</div><div class="radius-box"><div style="border-radius:20px"></div>20 大</div><div class="radius-box"><div style="border-radius:26px"></div>26 特大</div><div class="radius-box"><div style="border-radius:999px"></div>全圆</div>
+            </div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px"><div class="section-title" style="margin-top:0">设计原则与无障碍</div>
+          <p style="font-size:13px;color:var(--ink-2);line-height:2.1">
+            <b>① 简约克制：</b>米白底 + 低饱和暖棕点缀，减少渐变与色块，细边框轻阴影，让内容成为主角。<br>
+            <b>② 数据优先：</b>金额数字加粗放大、等宽对齐；辅助信息降级为暖灰，视觉焦点明确。<br>
+            <b>③ 一致语义：</b>收入固定绿、支出固定红、品牌暖棕用于操作，跨模块保持一致。<br>
+            <b>④ 易上手：</b>分类用 emoji 图标降低认知成本；个人与多人各有独立的记一笔入口。<br>
+            <b>⑤ 无障碍：</b>正文对比度 ≥ 4.5:1，支持键盘 Tab 焦点、语义化标签、深色模式与「减少动态效果」偏好。
+          </p>
+        </div>
+      </section>
     </div>
   </main>
-
-  <nav class="bottom-nav">
-    <button class="on" data-nav="home">🏠<span>总览</span></button>
-    <button data-nav="add">＋<span>记一笔</span></button>
-    <button data-nav="members">👥<span>成员</span></button>
-    <button data-nav="me">👤<span>我的</span></button>
-  </nav>
 </div>
 
-<!-- 首次引导 -->
-<div id="welcomeMask" class="sheet-mask">
-  <div class="sheet welcome">
-    <h3>欢迎使用暖账离线版 🌿</h3>
-    <p class="msub">所有账目只保存在你这台设备的浏览器里，不上传任何服务器。</p>
-    <div class="field"><label>怎么称呼你</label><input id="welcomeName" maxlength="24" placeholder="例如：小满"></div>
-    <div class="welcome-tips">
-      <p>✅ 完全离线，没网也能记账</p>
-      <p>✅ 换设备时用「导出备份 / 导入备份」搬运数据</p>
-      <p>✅ 添加到主屏幕，就像 App 一样打开</p>
-    </div>
-    <div class="sheet-actions"><button class="primary wide" id="welcomeStart">开始记账</button></div>
-  </div>
+<nav class="bottom-nav">
+  <button class="active" data-view="dash"><svg><use href="#i-home"/></svg>总览</button>
+  <button data-view="personal"><svg><use href="#i-pen"/></svg>记账</button>
+  <button class="nav-add" data-add aria-label="记一笔"><svg><use href="#i-plus"/></svg><span>记一笔</span></button>
+  <button data-view="team"><svg><use href="#i-users"/></svg>多人</button>
+  <button data-view="settings"><svg><use href="#i-setting"/></svg>设置</button>
+</nav>
+
+<!-- 记一笔弹窗 -->
+<div class="modal-mask" id="modalMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h3 id="modalTitle">记一笔</h3><p class="msub">记录生活中的每一笔收支</p>
+  <div class="field"><label>类型</label><select id="fKind"><option>支出</option><option>收入</option></select></div>
+  <div class="field"><label>金额（¥）</label><input type="number" id="fAmt" placeholder="0.00"></div>
+  <div class="field"><label>分类</label><select id="fCat"><option>🍜 餐饮</option><option>🚕 交通</option><option>🛍️ 购物</option><option>🏠 居住</option><option>🎮 娱乐</option><option>☕ 其他</option></select></div>
+  <div class="field"><label>备注</label><input type="text" id="fNote" placeholder="选填，写点什么…"></div>
+  <div class="modal-actions"><button class="cancel" id="modalCancel">取消</button><button class="confirm" id="modalConfirm">保存</button></div>
+</div></div>
+
+<!-- 分类管理弹窗 -->
+<div class="modal-mask" id="catModalMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+  <h3 id="catModalTitle">管理分类</h3><p class="msub">添加你自己的分类，记一笔时即可选用，并保存在本地</p>
+  <div class="field"><label>选择一个图标</label><div class="emoji-picker" id="emojiPicker"></div></div>
+  <div class="field"><label>分类名称</label><input type="text" id="fCatName" placeholder="例如：宠物、健身、旅行" maxlength="8"></div>
+  <button id="addCatConfirm" style="width:100%;background:var(--brand-500);color:#fff;border-radius:11px;padding:11px;font-weight:700;font-size:13px">＋ 添加这个分类</button>
+  <div class="field" style="margin-top:18px"><label>我添加的自定义分类</label><div class="cat-list" id="catList"></div></div>
+  <div class="modal-actions"><button class="cancel" id="catModalClose">完成</button></div>
+</div></div>
+
+<!-- 团队记一笔弹窗 -->
+<div class="modal-mask" id="teamPayMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="teamPayTitle">
+  <h3 id="teamPayTitle">团队记一笔</h3><p class="msub" id="teamPaySub">标注付款人与分摊成员，结算更清楚</p>
+  <div class="field"><label>账本</label><select id="tpLedger"></select></div>
+  <div class="field"><label>支出说明</label><input type="text" id="tpTitle" placeholder="例如：营地食材采购"></div>
+  <div class="field"><label>分类</label><div class="tp-cat-grid" id="tpCatGrid"></div></div>
+  <div class="field"><label>金额（¥）</label><input type="number" id="tpAmt" placeholder="0.00"></div>
+  <div class="field"><label>付款人</label><select id="tpPayer"></select></div>
+  <div class="field"><label>参与分摊成员</label><div class="check-row" id="tpMembers"></div></div>
+  <div class="modal-actions"><button class="cancel" id="tpCancel">取消</button><button class="confirm" id="tpConfirm">保存</button></div>
+</div></div>
+
+<!-- 新建账本弹窗 -->
+<div class="modal-mask" id="newLedgerMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="newLedgerTitle">
+  <h3 id="newLedgerTitle">新建共享账本</h3><p class="msub">和朋友家人一起记账，清晰分摊每一笔</p>
+  <div class="field"><label>账本图标</label><div class="emoji-picker" id="nlIcons"></div></div>
+  <div class="field"><label>账本名称</label><input type="text" id="nlName" placeholder="例如：周末徒步小队" maxlength="12"></div>
+  <div class="field"><label>成员数量</label><input type="number" id="nlCount" value="3" min="2" max="20"></div>
+  <div class="modal-actions"><button class="cancel" id="nlCancel">取消</button><button class="confirm" id="nlConfirm">创建账本</button></div>
+</div></div>
+
+<!-- 账本设置弹窗 -->
+<div class="modal-mask" id="teamSettingMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+  <h3 id="tsTitle">账本设置</h3><p class="msub">修改账本资料、管理成员并邀请协作</p>
+  <div class="field"><label>账本图标</label><div class="emoji-picker" id="tsIcons"></div></div>
+  <div class="field"><label>账本名称</label><input type="text" id="tsName" maxlength="14"></div>
+  <div class="field"><label>当前成员 <span style="font-weight:500;color:var(--ink-3)">（点 × 移除）</span></label><div class="member-manage" id="tsMembers"></div></div>
+  <div class="field"><label>邀请成员</label><div class="invite-row"><input type="text" id="tsInvite" placeholder="输入昵称，例如：小雨"><button id="tsInviteBtn">邀请</button></div><div class="invite-link" id="tsInviteLink"></div></div>
+  <div class="modal-actions"><button class="cancel" id="tsCancel">取消</button><button class="confirm" id="tsConfirm">保存设置</button></div>
+</div></div>
+
+<!-- 导入流水弹窗 -->
+<div class="modal-mask" id="importMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <h3 id="importTitle">导入账本流水</h3><p class="msub">读取微信 / 支付宝导出的账单文件，在浏览器本地解析，不上传服务器</p>
+  <div class="import-tabs"><button class="on" data-src="wechat">微信支付</button><button data-src="alipay">支付宝</button></div>
+  <div class="import-step" id="importStep"></div>
+  <label class="import-drop" for="importFile"><b>⬆️ 选择账单 CSV 文件</b><span id="importFileName">支持 .csv / .txt，也可先点「载入示例」体验</span></label>
+  <input type="file" id="importFile" accept=".csv,.txt,text/csv" style="display:none">
+  <div class="import-preview" id="importPreview" style="display:none"></div>
+  <p class="import-note" id="importNote">真实账号授权需接入微信支付 / 支付宝开放平台并完成用户 OAuth 授权；当前原型演示的是「用户自行导出账单 → 本地导入」流程。</p>
+  <div class="modal-actions"><button class="cancel" id="importCancel">取消</button><button class="cancel" id="importDemo" style="background:var(--surface-2);color:var(--ink-2)">载入示例</button><button class="confirm" id="importConfirm" disabled>导入</button></div>
+</div></div>
+
+<!-- 年月选择浮层（所有月份胶囊共用） -->
+<div class="month-picker" id="monthPicker" role="dialog" aria-label="选择年月">
+  <div class="mp-head"><b>选择年月</b><button id="mpClose" aria-label="关闭">✕</button></div>
+  <div class="ym-cols" id="mpBody"></div>
 </div>
 
-<!-- 通用弹窗 -->
-<div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast"></div>
+<!-- 首次使用引导 -->
+<div class="modal-mask" id="welcomeMask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <h3 id="welcomeTitle">欢迎使用暖账 🌿</h3><p class="msub">所有账目只保存在这台设备中，不上传任何服务器。先给自己起个名字吧。</p>
+  <div class="field"><label>怎么称呼你</label><input type="text" id="welcomeName" maxlength="12" placeholder="例如：小满"></div>
+  <div class="modal-actions"><button class="confirm" id="welcomeStart">开始记账</button></div>
+</div></div>
 
 <script src="db.js"></script>
 <script src="app.js"></script>

@@ -1,5 +1,5 @@
 /* 暖账离线版 Service Worker：预缓存全部静态资源，实现断网可用 */
-var CACHE = 'warmledger-offline-v2';
+var CACHE = 'warmledger-offline-v3';
 var ASSETS = [
   './',
   './index.html',
