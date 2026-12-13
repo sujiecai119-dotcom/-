@@ -1,0 +1,12 @@
+{
+  "appId": "com.warmledger.offline",
+  "appName": "暖账",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false
+  }
+}
