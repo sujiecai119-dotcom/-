@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       # ubuntu-22.04 镜像已预装 Android SDK 与 cmdline-tools，
       # 无需 android-actions/setup-android（该 action 在新版 SDK 上会因
